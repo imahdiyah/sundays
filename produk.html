@@ -1,0 +1,32 @@
+<?php
+
+include 'koneksi.php';
+
+$data = mysqli_query(
+$conn,
+"SELECT * FROM produk"
+);
+
+while($d = mysqli_fetch_array($data))
+{
+?>
+
+<div>
+
+<h3>
+<?= $d['nama_kue']; ?>
+</h3>
+
+<p>
+Rp <?= $d['harga']; ?>
+</p>
+
+<button>
+Pesan
+</button>
+
+</div>
+
+<?php
+}
+?>
